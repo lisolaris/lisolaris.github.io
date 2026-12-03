@@ -1,20 +1,57 @@
-{{if not .IsHome}}
-<script id="giscus-script"
-        src="https://giscus.app/client.js"
-        data-repo="lisolaris/lisolaris.github.io"
-        data-repo-id="R_kgDOI1UN9A"
-        data-category="Announcements"
-        data-category-id="DIC_kwDOI1UN9M4CoQUt"
-        data-mapping="title"
-        data-strict="1"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="noborder_light"
-        data-lang="zh-CN"
-        data-loading="lazy"
-        crossorigin="anonymous"
-        async>
+{{/* 仅文章页启用评论：排除首页、列表页、分类/标签页、404，以及 archives/search 布局 */}}
+{{if and .IsPage (not (in (slice "archives" "search") .Layout))}}
+{{/* giscus：跟随 PaperMod 的 body.dark 切换 noborder_light / noborder_dark */}}
+<script id="giscus-script">
+(function () {
+    "use strict";
+
+    var giscusOrigin = "https://giscus.app";
+    function currentTheme() {
+        return document.body.classList.contains("dark") ? "noborder_dark" : "noborder_light";
+    }
+
+    function syncTheme() {
+        var iframe = document.querySelector("iframe.giscus-frame");
+        if (!iframe) return;
+        iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: currentTheme() } } },
+            giscusOrigin
+        );
+    }
+
+    // 注入时按当前主题设置 data-theme，避免暗色模式下先闪一下亮色主题
+    var script = document.createElement("script");
+    script.src = giscusOrigin + "/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.setAttribute("data-repo", "lisolaris/lisolaris.github.io");
+    script.setAttribute("data-repo-id", "R_kgDOI1UN9A");
+    script.setAttribute("data-category", "Announcements");
+    script.setAttribute("data-category-id", "DIC_kwDOI1UN9M4CoQUt");
+    script.setAttribute("data-mapping", "title");
+    script.setAttribute("data-strict", "1");
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "top");
+    script.setAttribute("data-theme", currentTheme());
+    script.setAttribute("data-lang", "zh-CN");
+    script.setAttribute("data-loading", "lazy");
+    document.body.appendChild(script);
+
+    // PaperMod 的主题切换只改 body 的 class，变化后同步给 giscus
+    new MutationObserver(syncTheme).observe(document.body, {
+        attributes: true,
+        attributeFilter: ["class"]
+    });
+
+    // giscus iframe 加载完成后会主动发消息，借此补一次同步，
+    // 覆盖“页面打开前用户已选择深色”的场景
+    window.addEventListener("message", function (event) {
+        if (event.origin !== giscusOrigin) return;
+        if (!event.data || !event.data.giscus) return;
+        syncTheme();
+    });
+})();
 </script>
 {{end}}
 
