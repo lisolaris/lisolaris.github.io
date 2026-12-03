@@ -20,9 +20,13 @@
 
 <script>
 (function (){
-    document.querySelector("div.post-meta a").addEventListener("click", function(){
-        document.querySelector("footer.footer").scrollIntoView({behavior: "smooth"});
-        setTimeout(() => {document.querySelector("div.giscus").scrollIntoView({behavior: "smooth"})}, 1000);
+    var editLink = document.querySelector("div.post-meta a");
+    var giscus = document.querySelector("div.giscus");
+    var footer = document.querySelector("footer.footer");
+    if (!editLink || !giscus || !footer) return;
+    editLink.addEventListener("click", function(){
+        footer.scrollIntoView({behavior: "smooth"});
+        setTimeout(() => {giscus.scrollIntoView({behavior: "smooth"})}, 1000);
     });
 })();
 </script>

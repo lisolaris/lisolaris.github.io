@@ -1,0 +1,82 @@
+/* ============================================================
+   站点级 PaperMod 定制
+   原先直接改在 PaperMod-Square fork 里，现改为站点覆盖，
+   主题保持上游 PaperMod，升级主题时不会丢失定制。
+   ============================================================ */
+
+/* 加宽正文区域，并取消代码块默认背景色
+   （对应原 fork 中对 css/core/theme-vars.css 的修改） */
+:root,
+.dark,
+.list {
+  --main-width: 1024px;
+  --code-bg: transparent;
+  --code-block-bg: transparent;
+}
+
+/* 代码样式（对应原 fork 中对 css/common/post-single.css 的修改） */
+.post-content code {
+  border-radius: 4px;
+}
+
+.post-content pre code {
+  display: block;
+  color: inherit;
+  background: transparent !important;
+  border-radius: 0;
+  word-break: normal;
+}
+
+/* ---------- 原有 custom.css 内容 ---------- */
+
+/* Markdown 表格居中 */
+table {
+  width: auto;
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-content blockquote {
+  font-size: 0.9em;
+  color: var(--secondary);
+}
+
+.post-content h4 {
+  font-size: 20px;
+}
+
+.post-content h5 {
+  font-size: 18px;
+}
+
+/* 取消表格整体外框 */
+.post-content table {
+  border-collapse: collapse;
+  border: none;
+}
+
+/* 仅添加单元格之间的竖分割线 */
+.post-content table th,
+.post-content table td {
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+/* 移除首列的左边框，避免多余的线 */
+.post-content table th:first-child,
+.post-content table td:first-child {
+  border-left: none;
+}
+
+/* 移除最后一列的右边框，避免多余的线 */
+.post-content table th:last-child,
+.post-content table td:last-child {
+  border-right: none;
+}
+
+.giscus {
+  max-width: calc(var(--main-width) + var(--gap) * 2);
+  padding: var(--gap);
+  margin: auto;
+}

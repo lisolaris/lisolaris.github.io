@@ -1,9 +1,9 @@
 baseURL: "https://blog.sorali.org/"
-relativeurls: true
-title: lisolaris's blog
-theme: PaperMod-Square
+title: "lisolaris's blog" # - 去抓住它吧 你所期望的那颗星"
+theme: PaperMod
 
 languageCode: zh-CN
+defaultContentLanguage: zh-cn
 hasCJKLanguage: true
 
 publishDir: docs
@@ -13,7 +13,9 @@ buildDrafts: false
 buildFuture: false
 buildExpired: false
 
-googleAnalytics: G-WJLMR8Z8YH
+services:
+  googleAnalytics:
+    ID: G-WJLMR8Z8YH
 
 minify:
   disableXML: true
@@ -26,8 +28,6 @@ pagination:
   disableAliases: false
   pagerSize: 7
   path: page
-
-title: "lisolaris's blog" # - 去抓住它吧 你所期望的那颗星"
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
@@ -152,7 +152,7 @@ menu:
       weight: 20
     - identifier: about
       name: 关于
-      url: https://blog.sorali.org/posts/helloworld/
+      url: /articles/2023/03/helloworld/
       weight: 30
 # Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
 pygmentsUseClasses: true
