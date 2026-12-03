@@ -1,4 +1,7 @@
+# Hugo 构建输出
 docs/
-debug.log
+# Hugo 资源缓存与构建锁
+resources/_gen/
 .hugo_build.lock
-
+# 日志
+*.log
