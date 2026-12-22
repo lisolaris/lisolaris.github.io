@@ -1,10 +1,12 @@
 baseURL: "https://blog.sorali.org/"
-title: "lisolaris's blog" # - 去抓住它吧 你所期望的那颗星"
+title: "lisolaris's blog"
 theme: PaperMod
 
-languageCode: zh-CN
-defaultContentLanguage: zh-cn
+locale: zh-CN
+defaultContentLanguage: zh
 hasCJKLanguage: true
+timeZone: Asia/Shanghai
+enableGitInfo: true
 
 publishDir: docs
 
@@ -12,6 +14,11 @@ enableRobotsTXT: true
 buildDrafts: false
 buildFuture: false
 buildExpired: false
+
+frontmatter:
+  lastmod:
+    - ":lastmod"
+    - ":date"
 
 services:
   googleAnalytics:
@@ -21,8 +28,11 @@ minify:
   disableXML: true
   minifyOutput: true
 
-# paginate:
-#   pagerSize: 5
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
 
 pagination:
   disableAliases: false
@@ -30,16 +40,15 @@ pagination:
   path: page
 
 params:
-  env: production # to enable google analytics, opengraph, twitter-cards and schema.
+  env: production
   subtitle: 去抓住它吧 你所期望的那颗星
   subtitleForAllPages: false
   description: "lisolaris's blog - 去抓住它吧 你所期望的那颗星"
   keywords: [Blog, Portfolio, PaperMod, Technology]
   author: lisolaris
-  # author: ["Me", "You"] # multiple authors
   images: ["https://s.gravatar.com/avatar/ca6b899274fa556db7e5cf9c54325448"]
-  DateFormat: "January 2, 2006"
-  defaultTheme: light # dark, light
+  DateFormat: "2006-01-02"
+  defaultTheme: light
   disableThemeToggle: false
 
   ShowReadingTime: true
@@ -49,57 +58,35 @@ params:
   ShowCodeCopyButtons: true
   ShowWordCount: true
   ShowRssButtonInSectionTermList: true
+  ShowFullTextinRSS: true
   UseHugoToc: false
   disableSpecial1stPost: false
   disableScrollToTop: false
-  comments: false
+  comments: true
   hidemeta: false
   hideSummary: false
   showtoc: true
   tocopen: false
-  math: true
-  useExternalHLJS: true
-  moeICP: 20251096
+  # 数学公式默认按需加载（由 layouts/_markup/render-passthrough.html 自动检测），
+  # 单篇文章也可通过 front matter 的 math: true 强制开启。
+  math: false
+
+  footer:
+    text: "[萌ICP备20251096号](https://icp.gov.moe/?keyword=20251096)"
 
   assets:
-    disableFingerprinting: true
-    disableHLJS: true # to disable highlight.js
-  #   favicon: "<link / abs url>"
-  #   favicon16x16: "<link / abs url>"
-  #   favicon32x32: "<link / abs url>"
-  #   apple_touch_icon: "<link / abs url>"
-  #   safari_pinned_tab: "<link / abs url>"
+    disableFingerprinting: false
+    disableHLJS: true
+    favicon: "favicon.svg"
 
   label:
     text: "Home"
-    # icon: /apple-touch-icon.png
-    # iconHeight: 35
 
-  # profile-mode
-  # profileMode:
-  #   enabled: false # needs to be explicitly set
-  #   title: ExampleSite
-  #   subtitle: "This is subtitle"
-  #   imageUrl: "<img location>"
-  #   imageWidth: 120
-  #   imageHeight: 120
-  #   imageTitle: my image
-  #   buttons:
-  #     - name: Posts
-  #       url: posts
-  #     - name: Tags
-  #       url: tags
-
-  # home-info mode
   homeInfoParams:
     Title: "欢迎来到lisolaris的博客ﾟ ∀ﾟ)ノ"
     Content: "去抓住它吧 你所期望的那颗星"
 
   socialIcons:
-    # - name: twitter
-    #   url: "https://twitter.com/"
-    # - name: stackoverflow
-    #   url: "https://stackoverflow.com"
     - name: email
       url: "mailto:sorali@sorali.org"
     - name: github
@@ -110,35 +97,20 @@ params:
       SiteVerificationTag: "njbU0_AKubmw8PZ2_M8dRqYdxfHTDAJSiIIMg8183Gg"
     bing:
       SiteVerificationTag: "2F130D8888E169C0FEDC8FD74C542EB9"
-    # yandex:
-    #   SiteVerificationTag: "XYZabc"
 
   cover:
-    hidden: true # hide everywhere but not in structured data
-    hiddenInList: true # hide on list pages and home
-    hiddenInSingle: true # hide on single page
+    hidden: true
+    hiddenInList: true
+    hiddenInSingle: true
 
   editPost:
-    # URL: "https://github.com/lisolaris/lisolaris.github.io/issues/new"
-    URL: "#"
-    Text: "Suggest Changes" # edit text
-    appendFilePath: false # to append file path to Edit link
-
-  # for search
-  # https://fusejs.io/api/options.html
-  fuseOpts:
-    isCaseSensitive: false
-    shouldSort: true
-    location: 0
-    distance: 1000
-    threshold: 0.4
-    minMatchCharLength: 0
-    keys: ["title", "permalink", "summary", "content"]
+    URL: "#comments"
+    Text: "评论 / 建议"
+    appendFilePath: false
 
   mainSections:
     - posts
     - tutorials
-
 
 menu:
   main:
@@ -150,17 +122,23 @@ menu:
       name: 标签
       url: /tags/
       weight: 20
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 30
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 40
     - identifier: about
       name: 关于
       url: /articles/2023/03/helloworld/
-      weight: 30
-# Read: https://github.com/adityatelange/hugo-PaperMod/wiki/FAQs#using-hugos-syntax-highlighter-chroma
-pygmentsUseClasses: true
+      weight: 50
 
 markup:
   highlight:
     anchorLineNos: false
-    codeFences: false
+    codeFences: true
     guessSyntax: false
     hl_Lines: ""
     hl_inline: false
@@ -169,9 +147,27 @@ markup:
     lineNos: false
     lineNumbersInTable: true
     noClasses: false
-    style: github
     tabWidth: 4
     wrapperClass: highlight
+  goldmark:
+    extensions:
+      cjk:
+        enable: true
+        eastAsianLineBreaks: true
+        eastAsianLineBreaksStyle: css3draft
+        escapedSpace: true
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ['$$', '$$']
+            - ['\[', '\]']
+          inline:
+            - ['$', '$']
+            - ['\(', '\)']
+    parser:
+      attribute:
+        block: true
 
 permalinks:
   page:

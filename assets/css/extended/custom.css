@@ -1,40 +1,69 @@
 /* ============================================================
    站点级 PaperMod 定制
-   原先直接改在 PaperMod-Square fork 里，现改为站点覆盖，
-   主题保持上游 PaperMod，升级主题时不会丢失定制。
+   适配 PaperMod (Hugo >= 0.158) 的 html[data-theme="dark"] 机制
    ============================================================ */
 
-/* 加宽正文区域，并取消代码块默认背景色
-   （对应原 fork 中对 css/core/theme-vars.css 的修改） */
-:root,
-.dark,
-.list {
+/* 加宽正文区域，并为亮/暗色 Chroma 代码块提供自适应背景 */
+:root {
   --main-width: 1024px;
-  --code-bg: transparent;
-  --code-block-bg: transparent;
+  --code-block-bg: #f6f8fa;
 }
 
-/* 代码样式（对应原 fork 中对 css/common/post-single.css 的修改） */
+:root[data-theme="dark"] {
+  --main-width: 1024px;
+  --code-block-bg: #282c34;
+}
+
+/* 代码块前景与换行：亮色模式用深色文字，暗色模式用 Atom One Dark 前景色 */
 .post-content code {
   border-radius: 4px;
 }
 
-.post-content pre code {
+.md-content pre code {
   display: block;
-  color: inherit;
-  background: transparent !important;
-  border-radius: 0;
+  color: #24292f;
+  background: var(--code-block-bg) !important;
+  border-radius: var(--radius);
   word-break: normal;
+  overflow-x: auto;
 }
 
-/* ---------- 原有 custom.css 内容 ---------- */
+[data-theme="dark"] .md-content pre code {
+  color: #abb2bf;
+}
 
-/* Markdown 表格居中 */
-table {
-  width: auto;
-  display: table;
-  margin-left: auto;
-  margin-right: auto;
+.md-content .highlight {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Markdown 表格居中，同时保留移动端横向滚动 */
+.md-content table {
+  width: fit-content;
+  max-width: 100%;
+  display: block;
+  overflow-x: auto;
+  margin-inline: auto;
+  border-collapse: collapse;
+  border: none;
+}
+
+.md-content table th,
+.md-content table:not(.highlight table, .gist .highlight) td {
+  border-top: none;
+  border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.md-content table th:first-child,
+.md-content table:not(.highlight table, .gist .highlight) td:first-child {
+  border-left: none;
+}
+
+.md-content table th:last-child,
+.md-content table:not(.highlight table, .gist .highlight) td:last-child {
+  border-right: none;
 }
 
 .post-content blockquote {
@@ -50,33 +79,8 @@ table {
   font-size: 18px;
 }
 
-/* 取消表格整体外框 */
-.post-content table {
-  border-collapse: collapse;
-  border: none;
-}
-
-/* 仅添加单元格之间的竖分割线 */
-.post-content table th,
-.post-content table td {
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-}
-
-/* 移除首列的左边框，避免多余的线 */
-.post-content table th:first-child,
-.post-content table td:first-child {
-  border-left: none;
-}
-
-/* 移除最后一列的右边框，避免多余的线 */
-.post-content table th:last-child,
-.post-content table td:last-child {
-  border-right: none;
-}
-
-.giscus {
-  max-width: calc(var(--main-width) + var(--gap) * 2);
-  padding: var(--gap);
-  margin: auto;
+/* 评论区（PaperMod 原生 comments.html 位于 article.post-single 内） */
+.comments {
+  margin-top: calc(var(--gap) * 1.5);
+  scroll-margin-top: var(--gap);
 }
