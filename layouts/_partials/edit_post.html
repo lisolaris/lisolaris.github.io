@@ -1,0 +1,27 @@
+{{- /*
+Site override of themes/PaperMod/layouts/_partials/edit_post.html.
+Difference from upstream: when editPost.URL is an in-page anchor (starts with '#'),
+omit target="_blank" so PaperMod's built-in smooth anchor scroll navigates in place.
+*/ -}}
+{{- if and (.Param "editPost.URL") (not (.Param "editPost.disabled")) -}}
+    {{- if or (.Param "author") (.Param "ShowReadingTime") (not .Date.IsZero) .IsTranslated }}
+        {{- printf "&nbsp;|&nbsp;" | safeHTML -}}
+    {{- end -}}
+
+    {{- $editURL := .Param "editPost.URL" }}
+    {{- $appendFilePath := .Param "editPost.appendFilePath" | default false }}
+    {{- $editText := .Param "editPost.Text" | default (i18n "edit_post" ) -}}
+
+    {{- if $appendFilePath -}}
+        {{- $fileUrlPath := path.Join .File.Path }}
+        {{- $editURL = printf "%s/%s" $editURL $fileUrlPath -}}
+    {{- end -}}
+
+    <span>
+        {{- if strings.HasPrefix $editURL "#" }}
+        <a href="{{ $editURL }}">{{- $editText -}}</a>
+        {{- else }}
+        <a href="{{ $editURL }}" rel="noopener noreferrer edit" target="_blank">{{- $editText -}}</a>
+        {{- end }}
+    </span>
+{{- end }}

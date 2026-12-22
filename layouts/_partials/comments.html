@@ -1,0 +1,75 @@
+{{- /*
+评论区：giscus（通过 PaperMod 原生 layouts/_partials/comments.html 钩子渲染，
+仅在文章页且 params.comments 为 true 时生效，自动排除列表/归档/搜索/404 页）。
+主题跟随 PaperMod 的 html[data-theme="dark"] 切换 noborder_light / noborder_dark。
+*/ -}}
+{{- if not .Params.disableComments -}}
+<section id="comments" class="comments">
+  <div class="giscus"></div>
+</section>
+<script id="giscus-script">
+(function () {
+    "use strict";
+
+    var giscusOrigin = "https://giscus.app";
+    var root = document.documentElement;
+    var lastTheme = null;
+
+    function currentTheme() {
+        return root.dataset.theme === "dark" ? "noborder_dark" : "noborder_light";
+    }
+
+    function syncTheme(force) {
+        var iframe = document.querySelector("iframe.giscus-frame");
+        if (!iframe || !iframe.contentWindow) return;
+        var theme = currentTheme();
+        if (!force && theme === lastTheme) return;
+        lastTheme = theme;
+        iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: theme } } },
+            giscusOrigin
+        );
+    }
+
+    var initialTheme = currentTheme();
+    lastTheme = initialTheme;
+
+    var script = document.createElement("script");
+    script.src = giscusOrigin + "/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.setAttribute("data-repo", "lisolaris/lisolaris.github.io");
+    script.setAttribute("data-repo-id", "R_kgDOI1UN9A");
+    script.setAttribute("data-category", "Announcements");
+    script.setAttribute("data-category-id", "DIC_kwDOI1UN9M4CoQUt");
+    script.setAttribute("data-mapping", "title");
+    script.setAttribute("data-strict", "1");
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "top");
+    script.setAttribute("data-theme", initialTheme);
+    script.setAttribute("data-lang", "zh-CN");
+    script.setAttribute("data-loading", "lazy");
+    document.getElementById("comments").appendChild(script);
+
+    // PaperMod v0.158+ 通过 html[data-theme] 切换深浅色
+    new MutationObserver(function () {
+        syncTheme(false);
+    }).observe(root, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+    });
+
+    // giscus iframe 就绪后仅同步一次，避免在 resize 消息时反复触发 postMessage
+    var syncedOnReady = false;
+    window.addEventListener("message", function (event) {
+        if (event.origin !== giscusOrigin) return;
+        if (!event.data || !event.data.giscus) return;
+        if (!syncedOnReady) {
+            syncedOnReady = true;
+            syncTheme(true);
+        }
+    });
+})();
+</script>
+{{- end -}}
