@@ -1,0 +1,44 @@
+{{- /*
+Site override of themes/PaperMod/layouts/_partials/post_meta.html.
+Difference from upstream:
+- On single article pages (eq . page), display the publish time in "2006-01-02 15:04"
+  format; when .GitInfo is available, wrap it in a toggle button so clicking switches
+  between published time and last-commit time ("2006-01-02 15:04 @abcdefg").
+- On list/archive cards, keep the compact site.Params.DateFormat format.
+*/ -}}
+{{- $meta := slice }}
+
+{{- if not .Date.IsZero -}}
+    {{- if eq . page -}}
+        {{- $pubDisplay := .Date | time.Format "2006-01-02 15:04" -}}
+        {{- $pubISO := .Date | time.Format "2006-01-02T15:04:05-07:00" -}}
+        {{- with .GitInfo -}}
+            {{- $gitDisplay := .AuthorDate | time.Format "2006-01-02 15:04" -}}
+            {{- $gitISO := .AuthorDate | time.Format "2006-01-02T15:04:05-07:00" -}}
+            {{- $gitHash := strings.Truncate 7 "" .Hash -}}
+            {{- $meta = $meta | append (printf "<button type=\"button\" class=\"meta-date-toggle\" title=\"点击切换发布 / 更新时间\" aria-label=\"切换查看发布 / 更新时间\" aria-pressed=\"false\" data-published=\"%s\" data-published-iso=\"%s\" data-updated=\"%s @%s\" data-updated-iso=\"%s\"><time datetime=\"%s\">%s</time></button>" $pubDisplay $pubISO $gitDisplay $gitHash $gitISO $pubISO $pubDisplay) -}}
+        {{- else -}}
+            {{- $meta = $meta | append (printf "<time title=\"%s\" datetime=\"%s\">%s</time>" $pubISO $pubISO $pubDisplay) -}}
+        {{- end -}}
+    {{- else -}}
+        {{- $meta = $meta | append (printf "<span title='%s'>%s</span>" (.Date | time.Format "2006-01-02T15:04:05-07:00") (.Date | time.Format (default ":date_long" site.Params.DateFormat))) -}}
+    {{- end -}}
+{{- end }}
+
+{{- if (.Param "ShowReadingTime") -}}
+    {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "read_time" .ReadingTime | default (printf "%d min" .ReadingTime))) }}
+{{- end }}
+
+{{- if (.Param "ShowWordCount") -}}
+    {{- $meta = $meta | append (printf "<span>%s</span>" (i18n "words" .WordCount | default (printf "%d words" .WordCount))) }}
+{{- end }}
+
+{{- if not (.Param "hideAuthor") -}}
+    {{- with (partial "author.html" .) }}
+        {{- $meta = $meta | append (printf "<span>%s</span>" .) }}
+    {{- end }}
+{{- end }}
+
+{{- with $meta }}
+    {{- delimit . "&nbsp;·&nbsp;" | safeHTML -}}
+{{- end -}}

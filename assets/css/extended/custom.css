@@ -79,6 +79,24 @@
   font-size: 18px;
 }
 
+/* 文章顶部 meta 行日期点击切换（发布时间 ↔ 最后 commit 时间） */
+.meta-date-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+.meta-date-toggle time:hover {
+  text-decoration: underline dashed;
+  text-underline-offset: 3px;
+}
+
 /* 评论区（PaperMod 原生 comments.html 位于 article.post-single 内） */
 .comments {
   margin-top: calc(var(--gap) * 1.5);

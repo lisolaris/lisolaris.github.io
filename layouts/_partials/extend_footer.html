@@ -1,0 +1,25 @@
+{{- /* 文章 meta 行日期点击切换：发布时间 ↔ 最后 commit 时间与短 hash（参考 astela-site） */ -}}
+{{- if and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") -}}
+<script>
+(function () {
+    "use strict";
+    var btn = document.querySelector(".post-meta .meta-date-toggle");
+    if (!btn) return;
+    var time = btn.querySelector("time");
+    if (!time) return;
+
+    var showingPublished = true;
+    btn.addEventListener("click", function () {
+        showingPublished = !showingPublished;
+        btn.setAttribute("aria-pressed", showingPublished ? "false" : "true");
+        if (showingPublished) {
+            time.textContent = btn.dataset.published;
+            time.setAttribute("datetime", btn.dataset.publishedIso);
+        } else {
+            time.textContent = btn.dataset.updated;
+            time.setAttribute("datetime", btn.dataset.updatedIso);
+        }
+    });
+})();
+</script>
+{{- end -}}
