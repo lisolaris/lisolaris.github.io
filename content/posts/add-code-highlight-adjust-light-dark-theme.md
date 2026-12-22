@@ -2,7 +2,7 @@
 title: "为PaperMod主题增加代码语法高亮适应亮/暗模式"
 date: 2025-03-19T18:33:26+08:00
 tags: ["2025-03", "Hugo", "PaperMod", "JavaScript"]
-categories: [""]
+categories: []
 toc: false
 draft: false
 ---

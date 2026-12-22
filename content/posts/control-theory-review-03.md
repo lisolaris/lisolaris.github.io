@@ -752,7 +752,7 @@ $$K_\mathrm{a} = \lim_{s \to 0} \frac{K}{ s^{\mathrm{v} - 2} }, \qquad e_\mathrm
 
 ### 动态误差系数法
 
-TODO: 补充完成动态误差系数法
+<!-- TODO: 补充完成动态误差系数法 -->
 
 [^1]: 可以看回 [上篇文章的结尾]({{<siteurl>}}/articles/2025/03/control-theory-review-02/#闭环传递函数与系统的特征根) 回顾一下系统特征根的意义。
 

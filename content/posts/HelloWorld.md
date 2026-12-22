@@ -2,7 +2,7 @@
 title: "Hello World"
 date: 2023-03-06T18:00:00+08:00
 tags: ["2023-03"]
-categories: [""]
+categories: []
 toc: false
 draft: false
 aliases:
@@ -19,7 +19,7 @@ aliases:
 
 ## 关于本站  
 
-本站使用了[ImgURL](https://www.imgurl.org)与[Z4A](https://z4a.net)提供的免费图床服务，以及[Cloudflare R2](https://developers.cloudflare.com/r2/)提供的对象存储服务。如果你在访问时发现看不到图片，可能是网络问题或者图床服务故障，可以试试用一些魔法手段加速访问（
+本站主要使用 [Cloudflare R2](https://developers.cloudflare.com/r2/) 存储站内图片（少量早期文章仍保留在 [ImgURL](https://www.imgurl.org) 上）。如果你在访问时发现看不到图片，可能是网络问题或者图床服务故障，可以试试用一些魔法手段加速访问（
 
 站点还使用了[giscus](https://giscus.app/)提供的基于Github Discussions的开源评论服务。你可以使用Github账号授权giscus并留下评论；请放心，本站为静态页面，不会保存你的用户信息。具体的信息请参见[giscus仓库](https://github.com/giscus/giscus)。
 
@@ -31,7 +31,7 @@ aliases:
 
 由于我并没怎么去做SEO，这个博客的权重应当非常低，所以很感谢你能够点进来！  
 
-本站使用[Hugo](https://github.com/gohugoio/hugo)搭建，并使用了我个人魔改的[PaperMod](https://github.com/lisolaris/PaperMod-Square)主题。感谢你们！  
+本站使用 [Hugo](https://github.com/gohugoio/hugo) 搭建，并基于 [PaperMod](https://github.com/adityatelange/hugo-PaperMod) 主题进行了站点级样式与功能定制。感谢你们！  
 
 ## 历程
 

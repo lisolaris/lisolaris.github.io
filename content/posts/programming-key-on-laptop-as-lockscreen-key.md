@@ -2,7 +2,7 @@
 title: "使用LockWorkStation让笔记本的可编程按键发挥作用"
 date: 2024-03-22T16:22:45+08:00
 tags: ["2024-03", "笔记本", "C++", "键盘"]
-categories: [""]
+categories: []
 toc: true
 draft: false
 aliases:

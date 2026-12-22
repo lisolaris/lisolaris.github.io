@@ -4,7 +4,7 @@ date: 2025-10-15T16:19:50+08:00
 tags: ["2025-10", "杂谈", "深夜闲谈", "Cloudflare", "Hugo", "PaperMod"]
 categories: ["深夜闲谈"]
 toc: false
-draft: true
+draft: false
 ---
 
 ### 0x03
@@ -29,7 +29,7 @@ draft: true
 
 首先我们可以将刚刚项目里的`src/index.js`导入到我们的 Workers 项目中，命名为docker.js;
 
-TODO: 补完复用workers
+<!-- TODO: 补完复用workers -->
 
 需要注意的是，对使用免费计划的 Workers, Cloudflare 会限制此 Workers 单次连接能够产生的响应体最大为 100MB[^1], 因此我们自建的这个 docker 反向代理只能缓解有没有的问题，好不好用还是另说（
 
