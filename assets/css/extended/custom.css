@@ -97,6 +97,12 @@
   text-underline-offset: 3px;
 }
 
+/* 首页抬头（home-info）：取消 PaperMod 默认 320px/260px 最小高度并收紧上下留白 */
+.first-entry.home-info {
+  min-height: auto;
+  margin: calc(var(--gap) * 0.75) 0 calc(var(--gap) * 1.25) 0;
+}
+
 /* 评论区（PaperMod 原生 comments.html 位于 article.post-single 内） */
 .comments {
   margin-top: calc(var(--gap) * 1.5);
