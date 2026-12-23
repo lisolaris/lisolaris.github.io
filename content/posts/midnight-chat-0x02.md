@@ -3,6 +3,7 @@ title: "深夜闲谈 0x02"
 date: 2025-03-18T00:50:15+08:00
 tags: ["2025-03", "杂谈", "深夜闲谈", "Cloudflare", "Hugo", "PaperMod"]
 categories: ["深夜闲谈"]
+description: "折腾笔记：使用 Cloudflare Tunnel 隐藏本地 API 源站、博客从 GitHub Pages 迁移至 Cloudflare Pages、Hugo URL 结构调整、LaTeX 与 giscus 评论集成。"
 toc: false
 draft: false
 ---

@@ -3,10 +3,9 @@ title: "深夜闲谈 0x01"
 date: 2025-02-18T02:06:51+08:00
 tags: ["2025-02", "杂谈", "深夜闲谈"]
 categories: ["深夜闲谈"]
+description: "Hugo PaperMod 主题折腾记录：图片题注（caption）显示、Markdown 图片批量转 figure shortcode、调整正文宽度与 git submodule 主题管理。"
 toc: false
 draft: false
-aliases:
-  - /2025/02/深夜闲谈0x01/
 ---
 
 ### 0x01

@@ -3,6 +3,7 @@ title: "为PaperMod主题增加代码语法高亮适应亮/暗模式"
 date: 2025-03-19T18:33:26+08:00
 tags: ["2025-03", "Hugo", "PaperMod", "JavaScript"]
 categories: []
+description: "介绍如何结合 highlight.js 与主题切换监听，为 Hugo PaperMod 主题实现代码块语法高亮在亮色与暗色模式之间的自动切换。"
 toc: false
 draft: false
 ---

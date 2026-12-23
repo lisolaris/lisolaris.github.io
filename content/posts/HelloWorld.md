@@ -3,11 +3,9 @@ title: "Hello World"
 date: 2023-03-06T18:00:00+08:00
 tags: ["2023-03"]
 categories: []
+description: "关于 lisolaris 的个人博客：站点技术栈（Hugo + PaperMod、Cloudflare Pages/R2、giscus 评论）、建站历程与联系方式。"
 toc: false
 draft: false
-aliases:
-  - /2023/03/HelloWorld/
-  - /posts/helloworld/
 ---
 
 你好，欢迎来到我的博客!  

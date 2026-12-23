@@ -3,6 +3,7 @@ title: "教程：如何在Windows机器上架设Minecraft服务器"
 date: 2023-03-14T12:53:17+08:00
 tags: ["2023-03", "教程", "Minecraft"]
 categories: ["教程"]
+description: "面向新手的 Windows 架设 Minecraft PaperMC 服务端教程：Java 环境准备、启动脚本编写、server.properties 常用配置与局域网联机指南。"
 toc: true
 draft: false
 ---

@@ -3,10 +3,9 @@ title: "业余无线电：从准备考试到设立电台（2025）"
 date: 2024-12-27T00:35:30+08:00
 tags: ["2024-12", "HAM", "教程", "业余无线电"]
 categories: []
+description: "中国大陆业余无线电（HAM）入坑全流程指南：A/B 类操作证书备考与报名、第一部电台选购、业余无线电台执照申请与呼号获取。"
 toc: true
 draft: false
-aliases:
-  - /2024/12/业余无线电从准备考试到设立电台2025/
 ---
 
 > CQ CQ CQ，这里是BA7IOC, Bravo Alpha Seven Italy Oscar Charlie, Bravo Alpha Seven Italy Oscar Charlie, Bravo Alpha Seven Italy Oscar Charlie, 呼叫频率上的友台，完毕。  

@@ -3,6 +3,7 @@ title: "硬改联想M910q小主机增加第二个M.2接口"
 date: 2024-08-29T14:32:33+08:00
 tags: ["2024-07", "DIY", "魔改", "MFF", "教程"]
 categories: ["教程"]
+description: "详述联想 ThinkCentre M910q（及 M710q）MFF 小主机硬件补焊第二个 M.2 NVMe 插槽的元件清单、焊接方案与 BIOS 识别实测。"
 toc: true
 draft: false
 ---

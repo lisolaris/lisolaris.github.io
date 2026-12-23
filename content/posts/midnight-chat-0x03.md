@@ -3,6 +3,7 @@ title: "深夜闲谈 0x03"
 date: 2025-10-15T16:19:50+08:00
 tags: ["2025-10", "杂谈", "深夜闲谈", "Cloudflare", "Hugo", "PaperMod"]
 categories: ["深夜闲谈"]
+description: "实战记录：利用 Cloudflare Workers 自建 Docker Hub 反向代理与 dockerd 代理配置，以及使用 Cloudflare R2 搭建 Hugo 博客图床与自定义 Shortcode。"
 toc: false
 draft: false
 ---
