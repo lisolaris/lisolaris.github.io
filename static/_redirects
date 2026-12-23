@@ -1,0 +1,50 @@
+# Cloudflare Pages HTTP 301 永久重定向（替代 Hugo meta refresh 桩页）
+# 覆盖 2025-03-17 URL 重构前的所有历史链接及大小写/尾部斜杠变体
+
+# 旧 section 路径
+/posts /articles/ 301
+/posts/ /articles/ 301
+
+# Hello World
+/2023/03/hello-world /articles/2023/03/helloworld/ 301
+/2023/03/hello-world/ /articles/2023/03/helloworld/ 301
+/2023/03/HelloWorld /articles/2023/03/helloworld/ 301
+/2023/03/HelloWorld/ /articles/2023/03/helloworld/ 301
+/posts/helloworld /articles/2023/03/helloworld/ 301
+/posts/helloworld/ /articles/2023/03/helloworld/ 301
+
+# 教程：如何在Windows机器上架设Minecraft服务器
+/2023/03/%E6%95%99%E7%A8%8B%E5%A6%82%E4%BD%95%E5%9C%A8windows%E6%9C%BA%E5%99%A8%E4%B8%8A%E6%9E%B6%E8%AE%BEminecraft%E6%9C%8D%E5%8A%A1%E5%99%A8 /tutorials/2023/03/howto-set-up-minecraft-server-on-windows/ 301
+/2023/03/%E6%95%99%E7%A8%8B%E5%A6%82%E4%BD%95%E5%9C%A8windows%E6%9C%BA%E5%99%A8%E4%B8%8A%E6%9E%B6%E8%AE%BEminecraft%E6%9C%8D%E5%8A%A1%E5%99%A8/ /tutorials/2023/03/howto-set-up-minecraft-server-on-windows/ 301
+
+# 使用LockWorkStation让笔记本的可编程按键发挥作用
+/2024/03/%E4%BD%BF%E7%94%A8lockworkstation%E8%AE%A9%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%9A%84%E5%8F%AF%E7%BC%96%E7%A8%8B%E6%8C%89%E9%94%AE%E5%8F%91%E6%8C%A5%E4%BD%9C%E7%94%A8 /articles/2024/03/programming-key-on-laptop-as-lockscreen-key/ 301
+/2024/03/%E4%BD%BF%E7%94%A8lockworkstation%E8%AE%A9%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%9A%84%E5%8F%AF%E7%BC%96%E7%A8%8B%E6%8C%89%E9%94%AE%E5%8F%91%E6%8C%A5%E4%BD%9C%E7%94%A8/ /articles/2024/03/programming-key-on-laptop-as-lockscreen-key/ 301
+/2024/03/%E4%BD%BF%E7%94%A8LockWorkStation%E8%AE%A9%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%9A%84%E5%8F%AF%E7%BC%96%E7%A8%8B%E6%8C%89%E9%94%AE%E5%8F%91%E6%8C%A5%E4%BD%9C%E7%94%A8 /articles/2024/03/programming-key-on-laptop-as-lockscreen-key/ 301
+/2024/03/%E4%BD%BF%E7%94%A8LockWorkStation%E8%AE%A9%E7%AC%94%E8%AE%B0%E6%9C%AC%E7%9A%84%E5%8F%AF%E7%BC%96%E7%A8%8B%E6%8C%89%E9%94%AE%E5%8F%91%E6%8C%A5%E4%BD%9C%E7%94%A8/ /articles/2024/03/programming-key-on-laptop-as-lockscreen-key/ 301
+
+# 使用额外的JavaScript脚本优化知乎推荐流的浏览体验
+/2024/06/%E4%BD%BF%E7%94%A8%E9%A2%9D%E5%A4%96%E7%9A%84javascript%E8%84%9A%E6%9C%AC%E4%BC%98%E5%8C%96%E7%9F%A5%E4%B9%8E%E6%8E%A8%E8%8D%90%E6%B5%81%E7%9A%84%E6%B5%8F%E8%A7%88%E4%BD%93%E9%AA%8C /articles/2024/06/optimize-zhihu-web-page-with-additional-javascript/ 301
+/2024/06/%E4%BD%BF%E7%94%A8%E9%A2%9D%E5%A4%96%E7%9A%84javascript%E8%84%9A%E6%9C%AC%E4%BC%98%E5%8C%96%E7%9F%A5%E4%B9%8E%E6%8E%A8%E8%8D%90%E6%B5%81%E7%9A%84%E6%B5%8F%E8%A7%88%E4%BD%93%E9%AA%8C/ /articles/2024/06/optimize-zhihu-web-page-with-additional-javascript/ 301
+/2024/06/%E4%BD%BF%E7%94%A8%E9%A2%9D%E5%A4%96%E7%9A%84JavaScript%E8%84%9A%E6%9C%AC%E4%BC%98%E5%8C%96%E7%9F%A5%E4%B9%8E%E6%8E%A8%E8%8D%90%E6%B5%81%E7%9A%84%E6%B5%8F%E8%A7%88%E4%BD%93%E9%AA%8C /articles/2024/06/optimize-zhihu-web-page-with-additional-javascript/ 301
+/2024/06/%E4%BD%BF%E7%94%A8%E9%A2%9D%E5%A4%96%E7%9A%84JavaScript%E8%84%9A%E6%9C%AC%E4%BC%98%E5%8C%96%E7%9F%A5%E4%B9%8E%E6%8E%A8%E8%8D%90%E6%B5%81%E7%9A%84%E6%B5%8F%E8%A7%88%E4%BD%93%E9%AA%8C/ /articles/2024/06/optimize-zhihu-web-page-with-additional-javascript/ 301
+
+# 硬改联想M910q小主机增加第二个M.2接口
+/2024/08/%E7%A1%AC%E6%94%B9%E8%81%94%E6%83%B3m910q%E5%B0%8F%E4%B8%BB%E6%9C%BA%E5%A2%9E%E5%8A%A0%E7%AC%AC%E4%BA%8C%E4%B8%AAm.2%E6%8E%A5%E5%8F%A3 /articles/2024/08/add-second-m2-slot-on-lenovo-m910q/ 301
+/2024/08/%E7%A1%AC%E6%94%B9%E8%81%94%E6%83%B3m910q%E5%B0%8F%E4%B8%BB%E6%9C%BA%E5%A2%9E%E5%8A%A0%E7%AC%AC%E4%BA%8C%E4%B8%AAm.2%E6%8E%A5%E5%8F%A3/ /articles/2024/08/add-second-m2-slot-on-lenovo-m910q/ 301
+/2024/08/%E7%A1%AC%E6%94%B9%E8%81%94%E6%83%B3M910q%E5%B0%8F%E4%B8%BB%E6%9C%BA%E5%A2%9E%E5%8A%A0%E7%AC%AC%E4%BA%8C%E4%B8%AAM.2%E6%8E%A5%E5%8F%A3 /articles/2024/08/add-second-m2-slot-on-lenovo-m910q/ 301
+/2024/08/%E7%A1%AC%E6%94%B9%E8%81%94%E6%83%B3M910q%E5%B0%8F%E4%B8%BB%E6%9C%BA%E5%A2%9E%E5%8A%A0%E7%AC%AC%E4%BA%8C%E4%B8%AAM.2%E6%8E%A5%E5%8F%A3/ /articles/2024/08/add-second-m2-slot-on-lenovo-m910q/ 301
+
+# 业余无线电：从准备考试到设立电台（2024 / 2025）
+/2024/12/%E4%B8%9A%E4%BD%99%E6%97%A0%E7%BA%BF%E7%94%B5%E4%BB%8E%E5%87%86%E5%A4%87%E8%80%83%E8%AF%95%E5%88%B0%E8%AE%BE%E7%AB%8B%E7%94%B5%E5%8F%B02024 /articles/2024/12/amateur-radio-from-examing-to-set-up-station/ 301
+/2024/12/%E4%B8%9A%E4%BD%99%E6%97%A0%E7%BA%BF%E7%94%B5%E4%BB%8E%E5%87%86%E5%A4%87%E8%80%83%E8%AF%95%E5%88%B0%E8%AE%BE%E7%AB%8B%E7%94%B5%E5%8F%B02024/ /articles/2024/12/amateur-radio-from-examing-to-set-up-station/ 301
+/2024/12/%E4%B8%9A%E4%BD%99%E6%97%A0%E7%BA%BF%E7%94%B5%E4%BB%8E%E5%87%86%E5%A4%87%E8%80%83%E8%AF%95%E5%88%B0%E8%AE%BE%E7%AB%8B%E7%94%B5%E5%8F%B02025 /articles/2024/12/amateur-radio-from-examing-to-set-up-station/ 301
+/2024/12/%E4%B8%9A%E4%BD%99%E6%97%A0%E7%BA%BF%E7%94%B5%E4%BB%8E%E5%87%86%E5%A4%87%E8%80%83%E8%AF%95%E5%88%B0%E8%AE%BE%E7%AB%8B%E7%94%B5%E5%8F%B02025/ /articles/2024/12/amateur-radio-from-examing-to-set-up-station/ 301
+
+# 深夜闲谈 0x01
+/2025/02/%E6%B7%B1%E5%A4%9C%E9%97%B2%E8%B0%880x01 /articles/2025/02/midnight-chat-0x01/ 301
+/2025/02/%E6%B7%B1%E5%A4%9C%E9%97%B2%E8%B0%880x01/ /articles/2025/02/midnight-chat-0x01/ 301
+
+# 自动控制原理 - 01
+/2025/03/control-theory-review-01 /articles/2025/03/control-theory-review-01/ 301
+/2025/03/control-theory-review-01/ /articles/2025/03/control-theory-review-01/ 301

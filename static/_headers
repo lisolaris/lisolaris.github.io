@@ -1,0 +1,18 @@
+# 阻止 Cloudflare Pages 默认子域与自定义域名重复收录
+https://sorali.pages.dev/*
+  X-Robots-Tag: noindex
+
+# 分类、标签、站内搜索页不编入索引，但允许爬虫跟随站内文章链接
+# 同时阻止 Cloudflare Crawler Hints (IndexNow) 推送这些低价值页面
+/categories
+  X-Robots-Tag: noindex, follow
+/categories/*
+  X-Robots-Tag: noindex, follow
+/tags
+  X-Robots-Tag: noindex, follow
+/tags/*
+  X-Robots-Tag: noindex, follow
+/search
+  X-Robots-Tag: noindex, follow
+/search/*
+  X-Robots-Tag: noindex, follow

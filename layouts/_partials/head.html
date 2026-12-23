@@ -3,24 +3,56 @@ Site override of themes/PaperMod/layouts/_partials/head.html.
 Differences from upstream (re-apply after theme updates):
 1. Append site.Params.subtitle to <title> on home page (or all pages when subtitleForAllPages is true).
 2. Emit SVG favicon (<link rel="icon" type="image/svg+xml">) and only emit PNG/apple-touch-icon links when configured.
+3. Emit "noindex, follow" on taxonomy/term pages and pages with robotsNoIndex: true (instead of blocking via robots.txt).
+4. Use self-referencing canonical URL and page-number title suffix on paginated list pages (page 2+).
+5. Normalize whitespace/newlines and truncate auto-generated <meta name="description"> to 160 chars.
 */ -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- if hugo.IsProduction | or (eq site.Params.env "production") | and (ne .Params.robotsNoIndex true) }}
+{{- $isProd := or hugo.IsProduction (eq site.Params.env "production") }}
+{{- $isTaxonomy := or (eq .Kind "taxonomy") (eq .Kind "term") }}
+{{- if and $isProd (ne .Params.robotsNoIndex true) (not $isTaxonomy) }}
 <meta name="robots" content="index, follow">
+{{- else if and $isProd (or $isTaxonomy (eq .Params.robotsNoIndex true)) }}
+<meta name="robots" content="noindex, follow">
 {{- else }}
 <meta name="robots" content="noindex, nofollow">
 {{- end }}
 
+{{- /* Pagination-aware canonical & title suffix (matches PaperMod layouts/list.html $pages) */}}
+{{- $canonical := .Permalink }}
+{{- $pageSuffix := "" }}
+{{- if and (or .IsHome .IsSection) (not (and site.Params.profileMode.enabled .IsHome)) }}
+  {{- $pages := union .RegularPages .Sections }}
+  {{- if .IsHome }}
+    {{- $pages = partialCached "templates/_funcs/main-section-pages.html" . site.Language.Lang }}
+    {{- $pages = where $pages "Params.hiddenInHomeList" "!=" "true" }}
+  {{- end }}
+  {{- $paginator := .Paginate $pages }}
+  {{- if gt $paginator.PageNumber 1 }}
+    {{- $canonical = $paginator.URL | absURL }}
+    {{- $pageSuffix = printf " - 第 %d 页" $paginator.PageNumber }}
+  {{- end }}
+{{- end }}
+
 {{- /* Title */}}
-<title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}{{ if site.Params.subtitleForAllPages }} - {{ site.Params.subtitle }}{{ else }}{{ if .IsHome }} - {{ site.Params.subtitle }}{{ end }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}{{ if site.Params.subtitleForAllPages }} - {{ site.Params.subtitle }}{{ else }}{{ if .IsHome }} - {{ site.Params.subtitle }}{{ end }}{{ end }}{{ $pageSuffix }}</title>
 
 {{- /* Meta */}}
-<meta name="description" content="{{- with .Description }}{{ . }}{{- else }}{{- if or .IsPage .IsSection}}
-    {{- .Summary | default (printf "%s - %s" .Title  site.Title) }}{{- else }}
-    {{- with site.Params.description }}{{ . }}{{- end }}{{- end }}{{- end -}}">
+{{- $rawDesc := "" }}
+{{- with .Description }}
+  {{- $rawDesc = . }}
+{{- else }}
+  {{- if or .IsPage .IsSection }}
+    {{- $rawDesc = .Summary | default (printf "%s - %s" .Title site.Title) }}
+  {{- else }}
+    {{- with site.Params.description }}{{- $rawDesc = . }}{{- end }}
+  {{- end }}
+{{- end }}
+{{- $cleanDesc := $rawDesc | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 }}
+<meta name="description" content="{{ $cleanDesc }}">
 <meta name="author" content="{{ (partial "author.html" . ) }}">
-<link rel="canonical" href="{{ if .Params.canonicalURL -}} {{ trim .Params.canonicalURL " " }} {{- else -}} {{ .Permalink }} {{- end }}">
+<link rel="canonical" href="{{ if .Params.canonicalURL -}}{{ trim .Params.canonicalURL " " }}{{- else -}}{{ $canonical }}{{- end }}">
 {{- if site.Params.analytics.google.SiteVerificationTag }}
 <meta name="google-site-verification" content="{{ site.Params.analytics.google.SiteVerificationTag }}">
 {{- end }}

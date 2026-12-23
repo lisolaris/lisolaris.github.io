@@ -17,8 +17,10 @@ buildExpired: false
 
 frontmatter:
   lastmod:
-    - ":lastmod"
-    - ":date"
+    - lastmod
+    - ":git"
+    - date
+    - publishDate
 
 services:
   googleAnalytics:
@@ -35,7 +37,7 @@ outputs:
     - JSON
 
 pagination:
-  disableAliases: false
+  disableAliases: true
   pagerSize: 7
   path: page
 
@@ -44,7 +46,7 @@ params:
   subtitle: 去抓住它吧 你所期望的那颗星
   subtitleForAllPages: false
   description: "lisolaris's blog - 去抓住它吧 你所期望的那颗星"
-  keywords: [Blog, Portfolio, PaperMod, Technology]
+  keywords: [lisolaris, 个人博客, 自动控制原理, 业余无线电, DIY, 硬件魔改, Hugo, Cloudflare, 技术笔记]
   author: lisolaris
   images: ["https://s.gravatar.com/avatar/ca6b899274fa556db7e5cf9c54325448"]
   DateFormat: "2006-01-02"
