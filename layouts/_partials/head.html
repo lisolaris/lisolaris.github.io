@@ -6,6 +6,7 @@ Differences from upstream (re-apply after theme updates):
 3. Emit "noindex, follow" on taxonomy/term pages and pages with robotsNoIndex: true (instead of blocking via robots.txt).
 4. Use self-referencing canonical URL and page-number title suffix on paginated list pages (page 2+).
 5. Normalize whitespace/newlines and truncate auto-generated <meta name="description"> to 160 chars.
+6. Sync light/dark theme across bfcache (pageshow), multi-tab storage events, and tab visibility changes.
 */ -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -147,39 +148,38 @@ Differences from upstream (re-apply after theme updates):
     {{- end }}
 </noscript>
 
-{{- /* theme-toggle is enabled */}}
+{{- /* theme-toggle is enabled: sync on initial paint, bfcache restore (pageshow), and cross-tab storage */}}
 {{- if (not site.Params.disableThemeToggle) }}
-{{- /* theme is light */}}
-{{- if (eq site.Params.defaultTheme "light") }}
 <script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.querySelector("html").dataset.theme = 'dark';
-    }
-
+    (function () {
+        var defaultTheme = "{{ site.Params.defaultTheme | default "auto" }}";
+        function applyPrefTheme() {
+            var pref = null;
+            try {
+                pref = localStorage.getItem("pref-theme");
+            } catch (e) {}
+            var target;
+            if (pref === "dark" || pref === "light") {
+                target = pref;
+            } else if (defaultTheme === "dark" || defaultTheme === "light") {
+                target = defaultTheme;
+            } else {
+                target = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            if (document.documentElement.dataset.theme !== target) {
+                document.documentElement.dataset.theme = target;
+            }
+        }
+        applyPrefTheme();
+        window.addEventListener("pageshow", applyPrefTheme);
+        window.addEventListener("storage", function (e) {
+            if (e.key === "pref-theme" || e.key === null) applyPrefTheme();
+        });
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) applyPrefTheme();
+        });
+    })();
 </script>
-{{- /* theme is dark */}}
-{{- else if (eq site.Params.defaultTheme "dark") }}
-<script>
-    if (localStorage.getItem("pref-theme") === "light") {
-        document.querySelector("html").dataset.theme = 'light';
-    }
-
-</script>
-{{- else }}
-{{- /* theme is auto */}}
-<script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.querySelector("html").dataset.theme = 'dark';
-    } else if (localStorage.getItem("pref-theme") === "light") {
-       document.querySelector("html").dataset.theme = 'light';
-    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.querySelector("html").dataset.theme = 'dark';
-    } else {
-        document.querySelector("html").dataset.theme = 'light';
-    }
-
-</script>
-{{- end }}
 {{- /* theme-toggle is disabled and theme is auto */}}
 {{- else if (and (ne site.Params.defaultTheme "light") (ne site.Params.defaultTheme "dark"))}}
 <script>
@@ -188,7 +188,6 @@ Differences from upstream (re-apply after theme updates):
     } else {
         document.querySelector("html").dataset.theme = 'light';
     }
-
 </script>
 {{- end }}
 
