@@ -1,23 +1,88 @@
-{{- /* 文章 meta 行日期点击切换：发布时间 ↔ 最后 commit 时间与短 hash（参考 astela-site） */ -}}
+{{- /* 文章页增强脚本：
+   1. meta 行日期点击切换（发布时间 ↔ 最后 commit 时间与短 hash）
+   2. 右侧目录（TOC）当前章节高亮（scroll-spy）、面板内自动跟随可视区及 Esc 快捷收起 */ -}}
 {{- if and (eq .Kind "page") (ne .Layout "archives") (ne .Layout "search") -}}
 <script>
 (function () {
     "use strict";
-    var btn = document.querySelector(".post-meta .meta-date-toggle");
-    if (!btn) return;
-    var time = btn.querySelector("time");
-    if (!time) return;
 
-    var showingPublished = true;
-    btn.addEventListener("click", function () {
-        showingPublished = !showingPublished;
-        btn.setAttribute("aria-pressed", showingPublished ? "false" : "true");
-        if (showingPublished) {
-            time.textContent = btn.dataset.published;
-            time.setAttribute("datetime", btn.dataset.publishedIso);
-        } else {
-            time.textContent = btn.dataset.updated;
-            time.setAttribute("datetime", btn.dataset.updatedIso);
+    // 1. 发布 / 更新时间切换
+    var btn = document.querySelector(".post-meta .meta-date-toggle");
+    if (btn) {
+        var time = btn.querySelector("time");
+        if (time) {
+            var showingPublished = true;
+            btn.addEventListener("click", function () {
+                showingPublished = !showingPublished;
+                btn.setAttribute("aria-pressed", showingPublished ? "false" : "true");
+                if (showingPublished) {
+                    time.textContent = btn.dataset.published;
+                    time.setAttribute("datetime", btn.dataset.publishedIso);
+                } else {
+                    time.textContent = btn.dataset.updated;
+                    time.setAttribute("datetime", btn.dataset.updatedIso);
+                }
+            });
+        }
+    }
+
+    // 2. 右侧目录当前标题高亮、面板内部可视区跟随与 Esc 快捷收起
+    var toc = document.querySelector("details.toc");
+    if (!toc) return;
+
+    var inner = toc.querySelector(".inner");
+    var links = Array.prototype.slice.call(toc.querySelectorAll('.inner a[href^="#"]'));
+    var items = [];
+    links.forEach(function (link) {
+        var raw = link.getAttribute("href").slice(1);
+        if (!raw) return;
+        var el = document.getElementById(decodeURIComponent(raw));
+        if (el) items.push({ link: link, el: el });
+    });
+
+    if (items.length > 0) {
+        var ticking = false;
+        var lastActive = null;
+        var updateActive = function () {
+            var threshold = 110;
+            var current = null;
+            for (var i = 0; i < items.length; i++) {
+                if (items[i].el.getBoundingClientRect().top <= threshold) {
+                    current = items[i];
+                } else {
+                    break;
+                }
+            }
+            for (var j = 0; j < items.length; j++) {
+                items[j].link.classList.toggle("active", items[j] === current);
+            }
+            if (current && current.link !== lastActive) {
+                lastActive = current.link;
+                if (toc.open && inner && inner.scrollHeight > inner.clientHeight) {
+                    var linkTop = current.link.offsetTop - inner.offsetTop;
+                    var linkBottom = linkTop + current.link.offsetHeight;
+                    if (linkTop < inner.scrollTop + 16) {
+                        inner.scrollTop = Math.max(0, linkTop - 16);
+                    } else if (linkBottom > inner.scrollTop + inner.clientHeight - 16) {
+                        inner.scrollTop = linkBottom - inner.clientHeight + 16;
+                    }
+                }
+            }
+            ticking = false;
+        };
+
+        window.addEventListener("scroll", function () {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateActive);
+            }
+        }, { passive: true });
+        updateActive();
+    }
+
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && toc.open) {
+            toc.open = false;
         }
     });
 })();
