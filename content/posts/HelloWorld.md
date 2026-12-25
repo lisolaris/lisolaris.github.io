@@ -24,7 +24,7 @@ draft: false
 
 站点连接到了[萌国ICP备案](https://icp.gov.moe/)，备案号为20251096。为什么是[1096](https://zh.moegirl.org.cn/%E6%9C%9D%E6%AF%94%E5%A5%88%E5%AE%9E%E7%8E%96%E7%91%A0)呢？~~这是禁止事项~~
 
-就像前面提到的，这里主要是分享我的感想和发现。对于我原创的内容，你可以随意转载、复制、修改后再发布，但请标明原作者和出处；若我使用了你未授权的内容，请[发邮件](mailto:sorali@sorali.org)联系我，我会尽快处理。如果对文章中的内容有任何疑问，也可以通过邮件、[Github Issue](https://github.com/lisolaris/lisolaris.github.io/issues/new)或文章底部的评论（链接到对应帖子的Github Discussions）联系我。  
+就像前面提到的，这里主要是分享我的感想和发现。对于我原创的内容，你可以随意转载、复制、修改后再发布，但请标明原作者和出处；若站点上使用了未授权的内容，请[发邮件](mailto:sorali@sorali.org)联系我，我会尽快处理。如果对文章中的内容有任何疑问，也可以通过邮件、[Github Issue](https://github.com/lisolaris/lisolaris.github.io/issues/new)或文章底部的评论（链接到对应帖子的Github Discussions）联系我。  
 
 ## 致谢  
 
@@ -46,7 +46,8 @@ draft: false
 - 2025-03-22 为旧的中文URL帖子增加兼容性适配
 - 2025-09-04 换用Cloudflare R2存储站内的图片
 - 2026-12-03 重构博客使用的主题自定义实现 不再通过fork调整样式
-- 2026-12-23 调整站点架构 使用AI总结旧文章内容并修复大量影响SEO的bug
-- 2026-12-24 参考[Chaos](https://github.com/delphij/chaos-theme)主题调整本站的字体与样式
+- 2026-12-23 调整站点架构 使用AI总结旧文章内容并修复大量影响SEO的bug 新增favicon
+- 2026-12-24 参考[Chaos](https://github.com/delphij/chaos-theme)主题调整本站的样式
+- 2026-12-25 切换到Harmony Sans字体
 
 其实作为第一篇博文应该写长一些，但我还没想到要写什么……就先这样吧 ;-)
