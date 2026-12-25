@@ -5,7 +5,7 @@
 
 /* 中文强调（*...* -> em/i）字形补偿：参考 chaos tokens.css
    仅覆盖汉字区间（刻意排除全角标点，使标点留在正文无衬线字体中参与 chws 挤压），
-   西文与数字跳过 unicode-range 自然落回无衬线真斜体，彻底消除汉字机械伪斜切。 */
+   西文与数字跳过 unicode-range 自然落回衬线真斜体 Source Serif 4 Italic，与楷体协调统一。 */
 @font-face {
   font-family: "Blog Kai";
   src: local("LXGWWenKai-Medium"), local("LXGW WenKai Medium"),
@@ -74,14 +74,15 @@
   --link-color: #165e83;
   --link-hover-color: #0e435f;
 
-  /* 全站无衬线正文：自托管按字频分片的 HarmonyOS Sans SC（s3.sorali.org/fonts/），
-     强调拉丁段配同族真斜体 HarmonyOS Sans Italic，汉字段继续走楷体字形补偿 */
+  /* 全站无衬线正文：自托管按字频分片的 HarmonyOS Sans SC（s3.sorali.org/fonts/）；
+     强调 em：拉丁与数字走衬线斜体 Source Serif 4 Italic，中文走 R2 自托管霞鹜文楷
+     LXGW WenKai（未加载或离线时回退本地 Blog Kai 楷体补偿） */
   --font-sans: "HarmonyOS Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei",
     Roboto, sans-serif;
-  --font-em: "Blog Kai", "Blog Kai Fallback", "HarmonyOS Sans", "HarmonyOS Sans SC",
-    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Microsoft YaHei UI", "Microsoft YaHei", Roboto, sans-serif;
+  --font-em: "Source Serif 4", "LXGW WenKai", "Blog Kai", "Blog Kai Fallback",
+    Georgia, "Times New Roman", "HarmonyOS Sans SC", "PingFang SC",
+    "Microsoft YaHei UI", "Microsoft YaHei", serif;
   --font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", "JetBrains Mono",
     Menlo, Consolas, "Liberation Mono", "HarmonyOS Sans SC", "PingFang SC",
     "Microsoft YaHei UI", "Microsoft YaHei", monospace;
