@@ -1,6 +1,7 @@
 {{- .Page.Store.Set "hasMath" true -}}
+{{- $inner := replace .Inner `\char37` `\%` -}}
 {{- if eq .Type "block" -}}
-$${{ .Inner }}$$
+$${{ $inner }}$$
 {{- else -}}
-${{ .Inner }}$
+${{ $inner }}$
 {{- end -}}

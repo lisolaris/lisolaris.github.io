@@ -250,11 +250,34 @@ time {
   color: var(--secondary);
 }
 
-/* 中文斜体强调改楷体正体（保护 KaTeX 公式内部斜体变量不受影响） */
-:where(.post-content, .entry-content, .post-description-body) :is(em, i):not(.katex *) {
+/* 中文斜体强调改楷体正体（保护数学公式内部斜体变量不受影响） */
+:where(.post-content, .entry-content, .post-description-body) :is(em, i):not(.katex *):not(mjx-container *) {
   font-family: var(--font-em);
   font-synthesis-style: none;
   line-height: 1;
+}
+
+/* MathJax v4 (STIX Two Math) 排版适配：隔离 CJK 挤压属性、补足行内微留白并保持块级公式居中与平滑横滚 */
+mjx-container {
+  color: var(--content);
+  text-autospace: no-autospace;
+  hanging-punctuation: none;
+  text-spacing-trim: space-all;
+  font-feature-settings: normal;
+}
+
+.post-content mjx-container:not([display="true"]) {
+  padding-inline: 0.14em;
+}
+
+.post-content mjx-container[display="true"] {
+  display: block;
+  text-align: center;
+  margin: 1.2em 0;
+  padding: 0.2em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
 }
 
 /* 正文虚线链接：hover 转实线，自动排除标题锚点与包裹图片的链接 */

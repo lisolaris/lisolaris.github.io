@@ -48,6 +48,6 @@ draft: false
 - 2026-12-03 重构博客使用的主题自定义实现 不再通过fork调整样式
 - 2026-12-23 调整站点架构 使用AI总结旧文章内容并修复大量影响SEO的bug 新增favicon
 - 2026-12-24 参考[Chaos](https://github.com/delphij/chaos-theme)主题调整本站的样式
-- 2026-12-25 切换到Harmony Sans字体
+- 2026-12-25 正文字体切换到Harmony Sans 公式库换用MathJax并配合STIX2字体
 
 其实作为第一篇博文应该写长一些，但我还没想到要写什么……就先这样吧 ;-)
