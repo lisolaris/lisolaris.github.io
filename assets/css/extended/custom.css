@@ -83,7 +83,7 @@
   --font-em: "Source Serif 4", "LXGW WenKai", "Blog Kai", "Blog Kai Fallback",
     Georgia, "Times New Roman", "HarmonyOS Sans SC", "PingFang SC",
     "Microsoft YaHei UI", "Microsoft YaHei", serif;
-  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", "JetBrains Mono",
+  --font-mono: "Cascadia Mono", ui-monospace, SFMono-Regular, "JetBrains Mono",
     Menlo, Consolas, "Liberation Mono", "HarmonyOS Sans SC", "PingFang SC",
     "Microsoft YaHei UI", "Microsoft YaHei", monospace;
 }

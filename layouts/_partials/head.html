@@ -8,8 +8,8 @@ Differences from upstream (re-apply after theme updates):
 5. Normalize whitespace/newlines and truncate auto-generated <meta name="description"> to 160 chars.
 6. Sync light/dark theme across bfcache (pageshow), multi-tab storage events, and tab visibility changes.
 7. Load self-hosted HarmonyOS Sans SC (Regular 100-550 + Bold 551-900 via single interleaved async CSS,
-   no Medium weight) with first-paint woff2 preloads, and load LXGW WenKai / Source Serif 4 Italic on demand
-   only for pages containing <em>/<i>.
+   no Medium weight) with first-paint woff2 preloads, and load LXGW WenKai / Source Serif 4 Italic / Cascadia Mono
+   on demand only for pages containing <em>/<i> or <code>/<pre>.
 */ -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -89,6 +89,13 @@ Differences from upstream (re-apply after theme updates):
 <link rel="stylesheet" href="{{ printf "%s/lxgw-wenkai/result.css" $fontBase }}">
 <link rel="stylesheet" href="{{ printf "%s/source-serif-italic/fonts.css" $fontBase }}">
 </noscript>
+{{- end }}
+
+{{- /* Load Cascadia Mono on demand only when the page actually contains <code>/<pre> */}}
+{{- $needsMonoFont := and .IsPage (ne .Layout "archives") (ne .Layout "search") (gt (len (findRE `<(code|pre)([ >])` .Content)) 0) }}
+{{- if $needsMonoFont }}
+<link rel="preload" href="{{ printf "%s/cascadia-mono/fonts.css" $fontBase }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ printf "%s/cascadia-mono/fonts.css" $fontBase }}"></noscript>
 {{- end }}
 
 {{- /* Styles */}}

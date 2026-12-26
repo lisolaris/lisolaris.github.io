@@ -80,12 +80,12 @@
 .chroma .sr,
 .chroma .s1 { color: #50a14f; }
 .chroma .se { color: #0184bc; }
-/* Comments & Preprocessor: muted italic grey #a0a1a7 */
+/* Comments & Preprocessor: muted italic grey #a0a1a7 (disable faux-italic shear on CJK comments) */
 .chroma .c,
 .chroma .ch,
 .chroma .cm,
 .chroma .c1,
-.chroma .cs { color: #a0a1a7; font-style: italic; }
+.chroma .cs { color: #a0a1a7; font-style: italic; font-synthesis-style: none; }
 .chroma .cp { color: #a626a4; }
 .chroma .cpf { color: #50a14f; }
 /* Diff / Generic */
