@@ -472,7 +472,7 @@ details.post-description > summary {
 }
 
 details.post-description > summary .title {
-  font-weight: 500;
+  font-weight: 400;
 }
 
 details.post-description > summary:hover,
@@ -536,7 +536,7 @@ details.toc > summary {
 }
 
 details.toc > summary .title {
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.02em;
 }
 

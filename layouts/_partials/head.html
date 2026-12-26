@@ -7,7 +7,9 @@ Differences from upstream (re-apply after theme updates):
 4. Use self-referencing canonical URL and page-number title suffix on paginated list pages (page 2+).
 5. Normalize whitespace/newlines and truncate auto-generated <meta name="description"> to 160 chars.
 6. Sync light/dark theme across bfcache (pageshow), multi-tab storage events, and tab visibility changes.
-7. Load self-hosted frequency-tiered HarmonyOS Sans SC webfont slices from s3.sorali.org/fonts/ ahead of site CSS.
+7. Load self-hosted HarmonyOS Sans SC (Regular 100-550 + Bold 551-900 via single interleaved async CSS,
+   no Medium weight) with first-paint woff2 preloads, and load LXGW WenKai / Source Serif 4 Italic on demand
+   only for pages containing <em>/<i>.
 */ -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -68,16 +70,26 @@ Differences from upstream (re-apply after theme updates):
 <meta name="naver-site-verification" content="{{ site.Params.analytics.naver.SiteVerificationTag }}">
 {{- end }}
 
-{{- /* Self-hosted HarmonyOS Sans SC webfont (frequency-tiered woff2 slices on R2) */}}
+{{- /* Self-hosted HarmonyOS Sans SC (Regular 100-550 + Bold 551-900; no Medium weight).
+       Single merged & interleaved async CSS avoids render-blocking R2 CSS waterfalls;
+       core first-paint woff2 slices are preloaded directly. */}}
 {{- $fontBase := "https://s3.sorali.org/fonts" }}
 <link rel="preconnect" href="https://s3.sorali.org" crossorigin>
 <link rel="preload" href="{{ printf "%s/harmonyos-sans-sc/regular/HarmonyOSSansSC-regular-00.woff2" $fontBase }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ printf "%s/harmonyos-sans-sc/regular/HarmonyOSSansSC-regular-01.woff2" $fontBase }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ printf "%s/harmonyos-sans-sc/regular/result.css" $fontBase }}">
-<link rel="stylesheet" href="{{ printf "%s/harmonyos-sans-sc/medium/result.css" $fontBase }}">
-<link rel="stylesheet" href="{{ printf "%s/harmonyos-sans-sc/bold/result.css" $fontBase }}">
+<link rel="preload" href="{{ printf "%s/harmonyos-sans-sc/bold/HarmonyOSSansSC-bold-01.woff2" $fontBase }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ printf "%s/harmonyos-sans-sc/fonts.css" $fontBase }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ printf "%s/harmonyos-sans-sc/fonts.css" $fontBase }}"></noscript>
+{{- /* Load LXGW WenKai + Source Serif 4 Italic on demand only when the page actually contains <em>/<i> */}}
+{{- $needsEmFont := and .IsPage (ne .Layout "archives") (ne .Layout "search") (gt (len (findRE `<(em|i)([ >])` .Content)) 0) }}
+{{- if $needsEmFont }}
+<link rel="preload" href="{{ printf "%s/lxgw-wenkai/result.css" $fontBase }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="{{ printf "%s/source-serif-italic/fonts.css" $fontBase }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript>
 <link rel="stylesheet" href="{{ printf "%s/lxgw-wenkai/result.css" $fontBase }}">
 <link rel="stylesheet" href="{{ printf "%s/source-serif-italic/fonts.css" $fontBase }}">
+</noscript>
+{{- end }}
 
 {{- /* Styles */}}
 {{- /* bundled once per language, identical for every page */}}
